@@ -28,7 +28,10 @@ def font(size, myanmar=False, bold=False):
         name = "NotoSansMyanmar-Bold.ttf" if bold else "NotoSansMyanmar-Regular.ttf"
     else:
         name = "Inter-ExtraBold.ttf" if bold else "Inter-Regular.ttf"
-    return ImageFont.truetype(str(ROOT / "fonts" / name), size, layout_engine=ImageFont.Layout.RAQM)
+     path = ROOT / "fonts" / name
+    if not path.is_file():
+     path = ROOT / name
+     return ImageFont.truetype(str(path), size, layout_engine=ImageFont.Layout.RAQM)
 
 
 def star(draw, x, y, radius, fill):
